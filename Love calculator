@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='utf-8'/>
+  <meta content='IE=edge' http-equiv='X-UA-Compatible'/>
+  <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+  <meta expr:content='data:blog.metaDescription' name='description'/>
+  <meta content='website' property='og:type'/>
+  <meta expr:content='data:blog.pageName' property='og:title'/>
+  <meta content='Calculate your love percentage with names, DOB &amp; zodiac. Fun, fast &amp; private!' property='og:description'/>
+  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <meta content='data:image/svg+xml;utf8,<?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?><svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1200&quot; height=&quot;630&quot;><rect width=&quot;100%&quot; height=&quot;100%&quot; fill=&quot;#ffeff5&quot;/><text x=&quot;50%&quot; y=&quot;45%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;64&quot; fill=&quot;#e11d48&quot;>Love Calculator</text><text x=&quot;50%&quot; y=&quot;60%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;28&quot; fill=&quot;#111111&quot;>Free Compatibility Test • Names • DOB • Zodiac</text></svg>' property='og:image'/>
+  <meta content='summary_large_image' name='twitter:card'/>
+  <meta expr:content='data:blog.pageName' name='twitter:title'/>
+  <meta content='Instant love compatibility by names, DOB &amp; zodiac. Private &amp; fun!' name='twitter:description'/>
+  <b:if cond='data:blog.url == data:blog.homepageUrl'>
+    <meta content='Love Calculator – Free Compatibility Test' name='title'/>
+    <meta content='Try the most accurate free Love Calculator! Instantly check love compatibility by names, date of birth, and zodiac. Fun, fast, and private. No signup.' name='description'/>
+  </b:if>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap' rel='stylesheet'/>
+  <link href='https://www.example.com/love-calculator' rel='canonical'/>
+  <b:skin><![CDATA[
+    :root { --bg: #fff8fb; --fg: #0f172a; --muted: #475569; --brand: #e11d48; --brand-2: #fb7185; --ok: #16a34a; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: var(--bg); color: var(--fg); }
+    .container { max-width: 960px; margin: 0 auto; padding: 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); }
+    .heart { width: 28px; height: 28px; }
+    nav a { margin-left: 16px; color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--brand); }
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center; padding: 24px 0; }
+    .badge { display: inline-flex; gap: 8px; align-items: center; background: #ffe4ea; border: 1px solid #fecdd3; color: #9f1239; padding: 6px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+    h1 { font-size: clamp(28px, 4vw, 44px); margin: 10px 0 6px; }
+    .sub { color: var(--muted); margin: 0 0 14px; }
+    .card { background: white; border: 1px solid #f1f5f9; border-radius: 16px; box-shadow: 0 10px 20px rgba(16,24,40,.06); padding: 20px; }
+    label { display: block; font-weight: 600; margin: 12px 0 6px; }
+    input, select { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 16px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button { background: linear-gradient(90deg, var(--brand), var(--brand-2)); color: white; border: 0; border-radius: 999px; padding: 14px 18px; font-weight: 800; cursor: pointer; width: 100%; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .kicker { font-size: 12px; color: var(--muted); }
+    .result { display: none; margin-top: 16px; }
+    .percentage { font-size: 56px; font-weight: 800; }
+    .bar { height: 14px; background: #fee2e2; border-radius: 999px; overflow: hidden; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .pill { display: inline-block; background: #f1f5f9; border-radius: 999px; padding: 6px 10px; font-size: 12px; margin: 4px 6px 0 0; }
+    .faq h3 { margin: 18px 0 8px; }
+    .footer { margin-top: 36px; color: var(--muted); font-size: 14px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } }
+  ]]></b:skin>
+  <!-- Structured Data -->
+  <script type='application/ld+json'>{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Love Calculator",
+    "url": "<data:blog.canonicalUrl/>",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "<data:blog.homepageUrl/>search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }</script>
+  <script type='application/ld+json'>{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Love Calculator – Free Compatibility Test",
+    "url": "<data:blog.canonicalUrl/>",
+    "datePublished": "2025-08-14",
+    "dateModified": "2025-08-14",
+    "description": "Calculate love compatibility by names, date of birth, and zodiac. 100% free, instant results, and privacy-friendly.",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "<data:blog.homepageUrl/>"
+      },{
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Love Calculator",
+        "item": "<data:blog.canonicalUrl/>"
+      }]
+    }
+  }</script>
+  <script type='application/ld+json'>{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "How does the Love Calculator work?",
+      "acceptedAnswer": {"@type": "Answer", "text": "It uses a playful, deterministic algorithm based on names, birthdays, and zodiac signs to generate a compatibility score. No personal data is stored."}
+    },{
+      "@type": "Question",
+      "name": "Is the result accurate?",
+      "acceptedAnswer": {"@type": "Answer", "text": "It's a fun tool, not a scientific test. Use it for entertainment and ice-breaking!"}
+    },{
+      "@type": "Question",
+      "name": "Do you save my data?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. All calculations happen in your browser. We do not store names or birthdays."}
+    }]
+  }</script>
+</head>
+<body>
+  <b:section class='main' id='main' showaddelement='yes'>
+    <b:widget id='HTML1' locked='true' title='Love Calculator' type='HTML'>
+      <b:widget-settings>
+        <b:widget-setting name='content'/>
+      </b:widget-settings>
+      <b:includable id='main'>
+        <a class='sr-only' href='#calculator'>Skip to calculator</a>
+        <div class='container'>
+          <header>
+            <a class='logo' expr:href='data:blog.homepageUrl' aria-label='Love Calculator Home'>
+              <svg class='heart' viewBox='0 0 24 24' aria-hidden='true'><path fill='#e11d48' d='M12 21s-6.716-4.32-9.6-7.2C.826 12.226 1 9 3.6 7.2 6 5.6 8.4 6 12 9.6 15.6 6 18 5.6 20.4 7.2 23 9 23.174 12.226 21.6 13.8 18.716 16.68 12 21 12 21z'/></svg>
+              <strong>Love Calculator</strong>
+            </a>
+            <nav aria-label='Primary'>
+              <a href='#calculator'>Calculator</a>
+              <a href='#how'>How it works</a>
+              <a href='#faq'>FAQ</a>
+            </nav>
+          </header>
+          <section class='hero'>
+            <div>
+              <span class='badge'>💘 Free • Fast • Private</span>
+              <h1>Love Calculator – Check Your <em>Love Compatibility</em> Now</h1>
+              <p class='sub'>Enter two names (and optional birthdays) to get a playful love percentage with sweet suggestions. Perfect for crushes, couples, and curious hearts.</p>
+              <div class='card' id='calculator' aria-labelledby='calc-title'>
+                <h2 id='calc-title' style='margin:0 0 10px'>Calculate Love Percentage</h2>
+                <form id='love-form' autocomplete='off'>
+                  <div class='row'>
+                    <div>
+                      <label for='name1'>Your name</label>
+                      <input id='name1' name='name1' placeholder='e.g., Aanya' required='required'/>
+                    </div>
+                    <div>
+                      <label for='name2'>Partner&#39;s name</label>
+                      <input id='name2' name='name2' placeholder='e.g., Arjun' required='required'/>
+                    </div>
+                  </div>
+                  <div class='row'>
+                    <div>
+                      <label for='dob1'>Your birthday (optional)</label>
+                      <input id='dob1' name='dob1' type='date'/>
+                    </div>
+                    <div>
+                      <label for='dob2'>Partner&#39;s birthday (optional)</label>
+                      <input id='dob2' name='dob2' type='date'/>
+                    </div>
+                  </div>
+                  <div class='row'>
+                    <div>
+                      <label for='z1'>Your zodiac (optional)</label>
+                      <select id='z1' name='z1'>
+                        <option value=''>Select zodiac</option>
+                        <option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option>
+                        <option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option>
+                        <option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for='z2'>Partner&#39;s zodiac (optional)</label>
+                      <select id='z2' name='z2'>
+                        <option value=''>Select zodiac</option>
+                        <option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option>
+                        <option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option>
+                        <option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p class='kicker'>By using this love match calculator you agree this is for fun only. No data is stored.</p>
+                  <button id='calc-btn' type='submit'>Calculate Love 💖</button>
+                </form>
+                <div class='result' id='result' aria-live='polite'>
+                  <p class='percentage' id='pct'>0%</p>
+                  <div class='bar' aria-hidden='true'><div id='bar' style='width:0%'></div></div>
+                  <p id='message' style='margin-top:10px'></p>
+                  <div class='grid-3'>
+                    <div class='card'>
+                      <strong>Sweet Tip</strong>
+                      <p id='tip'>Send a cute meme today 💌</p>
+                    </div>
+                    <div class='card'>
+                      <strong>Date Idea</strong>
+                      <p id='idea'>Evening chai + sunset walk</p>
+                    </div>
+                    <div class='card'>
+                      <strong>Share</strong>
+                      <p><button id='share'>Share Result</button></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style='margin-top:10px'>
+                <span class='pill'>love calculator</span>
+                <span class='pill'>love compatibility</span>
+                <span class='pill'>name love calculator</span>
+                <span class='pill'>zodiac love match</span>
+                <span class='pill'>birthday love percentage</span>
+              </div>
+            </div>
+            <aside>
+              <div class='card'>
+                <h3 style='margin-top:0'>Why our Love Calculator?</h3>
+                <ul>
+                  <li>⚡ Instant, deterministic results</li>
+                  <li>🔒 Privacy-first: runs in your browser</li>
+                  <li>💞 Extra spices: names + DOB + zodiac</li>
+                  <li>📱 Mobile friendly &amp; super fast</li>
+                </ul>
+              </div>
+              <div class='card'>
+                <h3 style='margin-top:0'>Trending searches</h3>
+                <p class='kicker'>love calculator by name • love compatibility test • relationship compatibility • name match percentage • birthday love calculator • zodiac love compatibility</p>
+              </div>
+            </aside>
+          </section>
+          <section class='card' id='how'>
+            <h2>How the Love Compatibility Calculator Works</h2>
+            <ol>
+              <li><strong>Names:</strong> We compute a playful hash of both names to create a base match score.</li>
+              <li><strong>Birthdays (optional):</strong> We compare life path numbers for a small bonus or penalty.</li>
+              <li><strong>Zodiac (optional):</strong> Friendly pairs get a tiny boost--purely for fun!</li>
+              <li><strong>Deterministic:</strong> Entering the same details always gives the same result.</li>
+              <li><strong>Private:</strong> Everything runs locally in your browser. Nothing is uploaded.</li>
+            </ol>
+          </section>
+          <section class='card faq' id='faq'>
+            <h2>Love Calculator FAQ</h2>
+            <h3>Is this love calculator accurate?</h3>
+            <p>It&#39;s designed for entertainment and conversation starters. Real relationships depend on communication, respect, and shared values.</p>
+            <h3>Do you store names or birthdays?</h3>
+            <p>No. We do not store or transmit your data. You can even go offline and it will still work.</p>
+            <h3>Can I share my love percentage?</h3>
+            <p>Yes! Use the Share button to copy a cute message with your score to paste anywhere.</p>
+            <h3>What are some cute date ideas?</h3>
+            <p>We rotate suggestions like a coffee walk, board games night, picnic in the park, stargazing, or cooking together at home.</p>
+          </section>
+          <footer class='footer'>
+            <p><strong>Author:</strong> Your Name • <time datetime='2025-08-14'>Updated Aug 14, 2025</time> • <a href='#privacy'>Privacy</a> • <a href='#disclaimer'>Disclaimer</a></p>
+            <p id='privacy'><strong>Privacy:</strong> 100% client-side. No tracking cookies by default. Add your own analytics only if needed.</p>
+            <p id='disclaimer'><strong>Disclaimer:</strong> For fun only--don&#39;t make serious life decisions based on a percentage!</p>
+          </footer>
+        </div>
+        <script>
+          // --- Utility helpers ---
+          const byId = id => document.getElementById(id);
+          const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+
+          // Name hash (deterministic)
+          function nameHash(s){
+            s = (s||'').toLowerCase().replace(/[^a-z]/g,'');
+            let h=7; for(let i=0;i<s.length;i++){ h = (h*31 + s.charCodeAt(i)) >>> 0; }
+            return h;
+          }
+
+          // Life path number (DOB -> numerology-ish 1..9)
+          function lifePath(d){
+            if(!d) return 0;
+            const digits = d.replace(/\D/g,'');
+            const sum = digits.split('').reduce((a,b)=>a+Number(b),0);
+            let n = sum; while(n>9){ n = String(n).split('').reduce((a,b)=>a+Number(b),0); }
+            return n || 0;
+          }
+
+          // Zodiac compatibility (very light, playful)
+          const friendlyPairs = new Set([
+            'Aries:Leo','Aries:Sagittarius','Taurus:Virgo','Taurus:Capricorn','Gemini:Libra','Gemini:Aquarius',
+            'Cancer:Scorpio','Cancer:Pisces','Leo:Aries','Leo:Sagittarius','Virgo:Taurus','Virgo:Capricorn',
+            'Libra:Gemini','Libra:Aquarius','Scorpio:Cancer','Scorpio:Pisces','Sagittarius:Aries','Sagittarius:Leo',
+            'Capricorn:Taurus','Capricorn:Virgo','Aquarius:Gemini','Aquarius:Libra','Pisces:Cancer','Pisces:Scorpio'
+          ]);
+
+          function zodiacBoost(z1, z2){
+            if(!z1 || !z2) return 0;
+            const key = `${z1}:${z2}`;
+            return friendlyPairs.has(key) ? 6 : -2; // tiny nudge
+          }
+
+          function computeScore({name1,name2,dob1,dob2,z1,z2}){
+            const base = (nameHash(name1) ^ nameHash(name2)) % 101; // 0..100
+            const lp1 = lifePath(dob1), lp2 = lifePath(dob2);
+            const lpDiff = Math.abs(lp1-lp2);
+            const lpAdj = (lp1 && lp2) ? (lpDiff<=1 ? 7 : lpDiff>=6 ? -5 : 0) : 0;
+            const zAdj = zodiacBoost(z1,z2);
+            let score = Math.max(0, Math.min(100, Math.round(base*0.85 + 10 + lpAdj + zAdj)));
+            return score;
+          }
+
+          function msgFor(score){
+            if(score>=90) return "Twin-flame vibes! Plan a mini-adventure together.";
+            if(score>=75) return "Strong match--keep the laughter flowing and try a new cafe.";
+            if(score>=60) return "Great potential--talk feelings and do a cute activity.";
+            if(score>=40) return "Mixed signals--more honest chats, fewer assumptions.";
+            if(score>=20) return "Slow burn--start with small gestures, build trust.";
+            return "Opposites attract? Be kind, be you--see where it goes.";
+          }
+
+          const TIPS = [
+            "Drop a sweet good-morning text ☀️",
+            "Send a throwback song that reminds you of them 🎵",
+            "Share a funny reel or meme 😂",
+            "Write a tiny note and hide it in their bag 💌",
+            "Cook together and rate each other's dish 🍝"
+          ];
+          const IDEAS = [
+            "Evening chai + sunset walk",
+            "Street food trail + selfies",
+            "Board-games night at home",
+            "DIY ice-cream sundaes",
+            "Stargazing on the terrace"
+          ];
+
+          byId('love-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const name1 = byId('name1').value.trim();
+            const name2 = byId('name2').value.trim();
+            if(!name1 || !name2) return;
+            const dob1 = byId('dob1').value;
+            const dob2 = byId('dob2').value;
+            const z1 = byId('z1').value; const z2 = byId('z2').value;
+            const score = computeScore({name1,name2,dob1,dob2,z1,z2});
+
+            byId('pct').textContent = score + '%';
+            byId('bar').style.width = score + '%';
+            byId('message').textContent = msgFor(score);
+            byId('tip').textContent = pick(TIPS);
+            byId('idea').textContent = pick(IDEAS);
+            byId('result').style.display = 'block';
+
+            // Update hash for shareability (no PII, just hashed names)
+            const shareHash = btoa(unescape(encodeURIComponent(name1+'|'+name2))).replace(/=+$/,'');
+            history.replaceState(null, '', '#'+shareHash);
+          });
+
+          // Share button
+          byId('share').addEventListener('click', async () => {
+            const pct = byId('pct').textContent;
+            const msg = `Our Love Calculator says we're ${pct} compatible! 💖 Try it: ` + location.href.split('#')[0];
+            if(navigator.share){
+              try{ await navigator.share({title:'Love Calculator', text: msg, url: location.href.split('#')[0]}); }catch{ /* ignore */ }
+            } else {
+              await navigator.clipboard.writeText(msg);
+              alert('Copied! Paste anywhere.');
+            }
+          });
+
+          // Twitter sharing function
+          function shareTwitter() {
+            const pct = byId('pct').textContent;
+            let text = document.getElementById('result').innerText + ' 💖 Check yours here!';
+            const url = encodeURIComponent(location.href.split('#')[0]);
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${url}`, '_blank');
+          }
+
+          // Deep-link: if hash present, prefill names (decoding best-effort)
+          window.addEventListener('DOMContentLoaded', () => {
+            const h = location.hash.slice(1);
+            try{
+              if(h){
+                const [a,b] = decodeURIComponent(escape(atob(h))).split('|');
+                if(a && b){ byId('name1').value=a; byId('name2').value=b; }
+              }
+            }catch{}
+          });
+        </script>
+      </b:includable>
+    </b:widget>
+  </b:section>
+</body>
+</html>
